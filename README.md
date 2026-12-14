@@ -19,6 +19,18 @@ An animated desktop clock that reads case files while Codex works. Made for macO
 
 macOS 包使用本地签名，未经 Apple 公证。Windows 为便携包，项目未使用发布者证书签名。系统可能提示来源未知。请核对 Release 上的 SHA256SUMS.txt，也可从代码构建。32 位包使用保留 IA-32 支持的 [Electron 43](https://www.electronjs.org/blog/electron-43-0)，64 位电脑建议选 x64。
 
+### 在 Apple 芯片 Mac 上从终端启动
+
+先将下载的 ZIP 的 SHA-256 与同一 [GitHub Release](https://github.com/kOsLiiN/miss-minutes-desktop/releases) 上的 `SHA256SUMS.txt` 核对。解压后，在 `Miss Minutes.app` 所在目录运行以下命令。
+
+```sh
+bash start-mac.sh --allow-unnotarized
+```
+
+该选项会验证应用包的本地签名，并移除该应用包的下载隔离属性。应用在终端前台运行，按 `Ctrl+C` 可退出。之后可直接运行 `bash start-mac.sh`。
+
+如果你下载的是未附带脚本的 v1.0.0，可使用本仓库的 `scripts/start-mac.sh`，并在 `--allow-unnotarized` 后传入解压得到的 `.app` 路径。也可按 [Apple 的说明](https://support.apple.com/en-hk/102445) 在「隐私与安全性」中批准该应用。
+
 ## 如何互动
 
 - 单击触发随机表情，拖动换位置。慢慢单击三次，每次相隔约一秒，第四次会重启。

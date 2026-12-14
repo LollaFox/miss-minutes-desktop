@@ -21,6 +21,20 @@ bash bridge/Tests/check.sh
 
 可执行应用位于 build/Miss Minutes.app，压缩包在 dist。构建脚本分别编译 arm64 和 x86_64，合并后执行本地签名。可在图形会话中测试真实窗口。
 
+在 Apple 芯片 Mac 上，可从仓库根目录构建并启动应用。本地构建使用临时签名，无需 Apple Developer ID。
+
+```sh
+bash scripts/macos.sh && bash scripts/start-mac.sh "build/Miss Minutes.app"
+```
+
+已有应用时，只需运行启动脚本，并传入应用路径。
+
+```sh
+bash scripts/start-mac.sh "build/Miss Minutes.app"
+```
+
+对于从 GitHub Release 下载的应用，核对 ZIP 的 SHA-256 后，可用 `--allow-unnotarized` 处理首次启动。参见 [Apple 芯片启动说明](README.md#在-apple-芯片-mac-上从终端启动)。
+
 ```sh
 "build/Miss Minutes.app/Contents/MacOS/MissMinutes" --self-test "$PWD/build/frame.png" --mode auto --status work --delay 1.8
 ```
