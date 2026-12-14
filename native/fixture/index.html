@@ -1,0 +1,5 @@
+<!doctype html><style>html,body { background:transparent !important; margin:0; height:100% } main {margin:0 auto; position:relative; top:18%; width:60%; height:60%; border-radius:50%; box-shadow:inset 0 0 0 4px #2c2226; background:#db9154; color:#fff; font:600 16px system-ui; display:grid; place-items:center;}</style><main>TEST</main>
+<script>
+const el=document.querySelector('main');let n=0;function frame(){el.textContent='Frame '+(++n);requestAnimationFrame(frame)}frame()
+window.pet={setMode(m){el.style.background=m==='work'?'#315f56':'#db9154'},setStatus(){},setPaused(){},tap(){},drag(){},pointer(){},hitTest(){return true}}
+</script>
