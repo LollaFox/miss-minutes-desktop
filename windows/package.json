@@ -1,0 +1,8 @@
+{
+  "name": "miss-minutes-desktop",
+  "productName": "Miss Minutes",
+  "version": "1.0.0",
+  "description": "An animated desktop clock companion for Codex",
+  "license": "MIT",
+  "main": "main.cjs"
+}
