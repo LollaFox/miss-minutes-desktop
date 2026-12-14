@@ -1,0 +1,13 @@
+{
+  "name": "miss-minutes-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "An animated clock companion for macOS and Windows",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "build": "node assemble.cjs && node showcase/gallery.cjs",
+    "test": "node test/states.cjs && node test/monitor.cjs && node test/check.cjs"
+  },
+  "devDependencies": {"@napi-rs/canvas": "0.1.100"}
+}

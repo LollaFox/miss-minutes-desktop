@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+node_modules/
+build/
+dist/
+__pycache__/
+*.pyc
+*.sqlite*
+*.log
+*.env
+*.env.*
+MissMinutes.iconset/
+test/engine-check.json
