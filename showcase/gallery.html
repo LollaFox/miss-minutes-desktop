@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Miss Minutes · 动作放映室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f9e0b8;background:radial-gradient(ellipse at 24% 28%,#203e3f,#0a1e23 58%,#06171b);font:15px -apple-system,"PingFang SC",sans-serif;display:grid;place-content:center;padding:3vw 2vw}main{width:min(1080px,95vw);border:1px solid #bd956562;border-radius:22px;outline:1px solid #d9ac7733;outline-offset:-7px;background:#0d202390;box-shadow:0 18px 100px #0212177a;padding:clamp(20px,3vw,43px)}
+header,footer,.buttons,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding-bottom:19px;border-bottom:1px solid #c998573d}
+h1{font:italic 36px/1 Georgia,serif;margin:0;color:#ffe1b2;white-space:nowrap}header span{letter-spacing:.24em;font-size:13px;color:#dfb47f}small{font:11px Menlo,monospace;color:#baa384;letter-spacing:.12em}
+section{display:grid;grid-template-columns:49% 1fr;gap:4%;align-items:center;padding:22px 0 25px}.screen{position:relative;isolation:isolate;aspect-ratio:280/270;border-radius:49%;background:radial-gradient(closest-side,#4967665c 10%,#2d4b493a 74%,transparent)}svg{width:96%;height:auto;position:absolute;left:2%;top:0;z-index:-1;overflow:visible}#pet{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.line{height:34px;margin-bottom:14px;justify-content:center;gap:18px}#now{font-size:20px;letter-spacing:.13em}#count{font:13px Menlo,monospace;color:#daa96f}button{font:inherit;font-size:14px;padding:9px 5px;background:#34545740;color:#efdcbc;border-radius:7px;border:1px solid #e3b5772f;cursor:pointer;transition:.14s}button:hover,button:focus-visible{color:#fff1ce;background:#446160ba;outline-color:#f1cd88}button[aria-pressed=true]{color:#242022;background:#efbc79;border-color:#f8d59a}button:active{transform:translateY(1px)}
+.buttons{gap:8px;justify-content:center}.buttons button{min-width:62px;padding:9px 10px}.buttons #pause{min-width:85px}.group{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+h2{display:flex;gap:11px;align-items:center;color:#edbd86;font-size:13px;letter-spacing:.15em;font-weight:500;margin:20px 0 10px}h2:first-of-type{margin-top:0}h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#dba86b61,#dba86b13)}h2 small{font-size:10px}footer{padding-top:16px;border-top:1px solid #c998573d;color:#c2bcab;font-size:13px;line-height:1.6;flex-wrap:wrap}
+#timer{width:82%;height:2px;background:#ffc07825;margin:0 auto 18px;border-radius:2px}#progress{display:block;background:#e4b276;height:100%;transform-origin:left;width:100%}
+@media(max-width:790px){body{padding:14px 0}section{grid-template-columns:1fr;gap:24px}section>div{min-width:0}.screen{width:min(100%,380px);margin:auto}header span{font-size:11px;letter-spacing:.12em}h1{font-size:26px}footer{font-size:12px}.group{gap:5px}button{font-size:clamp(11px,3.3vw,13px);padding-inline:2px}h2{margin:16px 0 9px}.line{margin-bottom:8px}#timer{margin-bottom:12px}.buttons button{font-size:13px;padding:8px 5px;min-width:52px}}
+</style>
+<main>
+<header><h1>Miss Minutes</h1><span>动作放映室</span></header>
+<section>
+<div>
+<div class="screen">
+<svg id="rim" viewBox="-140 -135 280 270" aria-hidden="true">
+<circle r="120" fill="none" stroke="#e6b26d" stroke-width=".45" opacity=".29" stroke-dasharray="76 18.248"/>
+<circle r="114" fill="none" stroke="#e6b26d" stroke-width=".39" opacity=".42"/>
+</svg>
+<canvas id="pet" width="560" height="540" aria-label="Miss Minutes"></canvas></div>
+<div class="line"><span id="count"></span><b id="now"></b></div>
+<div id="timer"><i id="progress"></i></div>
+<div class="buttons"><button id="prev" title="上一个动作">←</button><button id="pause">暂停</button><button id="again">重播</button><button id="next" title="下一个动作">→</button></div>
+</div>
+<div id="controls"></div>
+</section>
+<footer><span>轻点她试试。用方向键切换动作，空格键暂停。</span><span>离线预览 · 桌面应用可跟随 Codex 任务</span></footer>
+</main>
+<script>
+/*ART*/
+</script>
+<script>
+const labels=/*LABELS*/
+labels.demo='全场巡演'
+const $=s=>document.getElementById(s)
+const list=[
+ ['放映模式',['demo','idle','work','clock']],
+ ['档案室',['read','inspect','notes','seal','waiting','review','failed','ponder']],
+ ['表情与手势',['poise','wave','laugh','curious','scan','shush','count','startle']],
+ ['午夜剧场',['tea','yawn','sleep','hop','ribbon','secret','glitch','reboot']]
+]
+const order=list.flatMap(([,v])=>v)
+const acts=order.slice(3)
+let mode='demo',stop=false,index=0
+const selects={}
+for(let n=0;n<60;n++){
+ const line=document.createElementNS('http://www.w3.org/2000/svg','path')
+ const d=n%15===0?'M0 -109 L2 -115 L0 -121 L-2 -115Z':n%5===0?'M0 -106 V-112':'M0 -109 V-111'
+ for(const [q,v] of Object.entries({d,stroke:'#ddb279','stroke-width':.72,fill:'#ecbe8b',transform:'rotate('+n*6+')',opacity:n%5===0?.86:.37}))line.setAttribute(q,v)
+ $('rim').append(line)
+}
+list.forEach(([title,options],j)=>{
+ let h=document.createElement('h2');h.innerHTML='<small>0'+(j+1)+'</small>'+title
+ let g=document.createElement('div');g.className='group';$('controls').append(h,g)
+ for(let name of options){
+  let b=document.createElement('button');b.textContent=labels[name]
+  b.onclick=()=>select(name)
+  g.append(b);selects[name]=b
+ }
+})
+function pause(v){stop=v;pet.setPaused(v);$('pause').textContent=stop?'继续':'暂停'}
+function select(m){
+ mode=m;pause(false);pet.setMode(m)
+ for(const [a,b] of Object.entries(selects))b.setAttribute('aria-pressed',a===m)
+}
+function jump(i){select(acts[(index+i+acts.length)%acts.length])}
+function update(){
+ let p=pet.inspect();index=acts.indexOf(p.act)
+ $('count').textContent=String(index+1).padStart(2,'0')+' / '+acts.length
+ $('now').textContent=labels[p.act]
+ $('progress').style.transform='scaleX('+p.phase+')'
+ requestAnimationFrame(update)
+}
+$('pause').onclick=()=>pause(!stop)
+$('again').onclick=()=>select(pet.inspect().act)
+$('next').onclick=()=>jump(1);$('prev').onclick=()=>jump(-1)
+$('pet').onclick=()=>{pause(false);pet.tap()}
+$('pet').onpointermove=e=>{const b=e.currentTarget.getBoundingClientRect();pet.pointer(280*(e.clientX-b.x)/b.width,270*(e.clientY-b.y)/b.height)}
+document.addEventListener('keydown',e=>{
+ if(['Space','ArrowLeft','ArrowRight'].includes(e.code)&&!e.altKey&&!e.metaKey&&!e.ctrlKey){
+   e.preventDefault();if(e.code==='Space')pause(!stop);else jump(e.code==='ArrowLeft'?-1:1)
+ }
+})
+select('demo');update()
+</script>
+</html>

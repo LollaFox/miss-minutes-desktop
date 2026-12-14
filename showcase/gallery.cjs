@@ -1,0 +1,10 @@
+const fs=require('node:fs')
+const {all}=require('../scripts/source.cjs')
+const path=require('path')
+const base=fs.readFileSync('showcase/gallery.html','utf8')
+const app=all.replace('window.innerWidth/280','canvas.getBoundingClientRect().width/280')
+const labelRE= /\("([a-z]+)","([^"]+)"\)/g
+const dict=Object.fromEntries([...fs.readFileSync('native/main.swift','utf8').split('private let statusLabels')[0].matchAll(labelRE)].map(a=>a.slice(1)))
+const doc=base.replace('/*ART*/',()=>app).replace('/*LABELS*/',JSON.stringify(dict))
+fs.mkdirSync('dist',{recursive:true})
+fs.writeFileSync(path.join('dist','Miss-Minutes-Studio.html'),doc)
